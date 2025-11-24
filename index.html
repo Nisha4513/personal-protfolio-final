@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NISHA PRIYA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 4px 15px rgba(212, 117, 13, 0.2); }
+            50% { box-shadow: 0 8px 25px rgba(212, 117, 13, 0.4); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes nebulaPulse {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.25; }
+        }
+
+        @keyframes twinkleSlow {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes twinkleFast {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(ellipse at 20% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(255, 20, 147, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 40% 0%, rgba(0, 191, 255, 0.1) 0%, transparent 50%),
+                        linear-gradient(135deg, #0a0e27 0%, #1a1a3e 25%, #0d1b2a 50%, #1a0a2e 75%, #0a0e27 100%);
+            background-attachment: fixed;
+            color: #e8e8ff;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Galaxy stars - ultra small */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                /* Layer 1: Tiny stars */
+                radial-gradient(1px 1px at 5% 10%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 15% 20%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 25% 5%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 35% 15%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 45% 25%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 55% 10%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 65% 30%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 75% 5%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 85% 20%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 95% 15%, white, rgba(255, 255, 255, 0)),
+                /* Layer 2: More tiny stars */
+                radial-gradient(0.5px 0.5px at 10% 40%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 20% 50%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 30% 45%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 40% 60%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 50% 55%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 60% 50%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 70% 65%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 80% 45%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 90% 55%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 12% 70%, white, rgba(255, 255, 255, 0)),
+                /* Layer 3: Bottom section stars */
+                radial-gradient(0.5px 0.5px at 8% 80%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 18% 90%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 28% 85%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 38% 95%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 48% 88%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 58% 92%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 68% 87%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 78% 93%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 88% 85%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 98% 90%, white, rgba(255, 255, 255, 0)),
+                /* Layer 4: Right side stars */
+                radial-gradient(0.5px 0.5px at 92% 35%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 97% 60%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 88% 70%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 93% 25%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 99% 45%, white, rgba(255, 255, 255, 0));
+            background-repeat: repeat;
+            background-size: 400% 400%, 450% 450%, 420% 420%, 480% 480%, 460% 460%, 490% 490%, 470% 470%, 510% 510%, 520% 520%, 495% 495%,
+                             380% 380%, 410% 410%, 390% 390%, 430% 430%, 440% 440%, 450% 450%, 460% 460%, 470% 470%, 480% 480%, 500% 500%,
+                             370% 370%, 400% 400%, 380% 380%, 420% 420%, 430% 430%, 440% 440%, 450% 450%, 460% 460%, 470% 470%, 480% 480%,
+                             460% 460%, 490% 490%, 470% 470%, 430% 430%, 450% 450%;
+            background-position: 
+                0% 0%, 10% 20%, 20% 10%, 30% 15%, 40% 25%, 50% 5%, 60% 30%, 70% 0%, 80% 20%, 90% 10%,
+                5% 40%, 15% 50%, 25% 45%, 35% 60%, 45% 55%, 55% 50%, 65% 65%, 75% 45%, 85% 55%, 10% 70%,
+                8% 80%, 18% 90%, 28% 85%, 38% 95%, 48% 88%, 58% 92%, 68% 87%, 78% 93%, 88% 85%, 98% 90%,
+                92% 35%, 97% 60%, 88% 70%, 93% 25%, 99% 45%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.9;
+        }
+
+        /* More galaxy stars - second layer */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                /* Additional scattered stars */
+                radial-gradient(1.5px 1.5px at 3% 3%, #ffffff, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 7% 7%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 13% 8%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 22% 12%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 33% 3%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 44% 8%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1.5px 1.5px at 56% 2%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 67% 11%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 78% 4%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 87% 13%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 92% 6%, white, rgba(255, 255, 255, 0)),
+                /* Mid section scattered stars */
+                radial-gradient(0.5px 0.5px at 2% 38%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 11% 45%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 19% 38%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 29% 52%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 37% 42%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 47% 48%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 61% 38%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1.5px 1.5px at 71% 55%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 81% 42%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 91% 50%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 4% 65%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 14% 75%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 24% 68%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 34% 80%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 44% 72%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1.5px 1.5px at 54% 78%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 64% 70%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 76% 82%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(0.5px 0.5px at 86% 68%, white, rgba(255, 255, 255, 0)),
+                radial-gradient(1px 1px at 96% 75%, white, rgba(255, 255, 255, 0));
+            background-repeat: repeat;
+            background-size: 500% 500%, 520% 520%, 510% 510%, 530% 530%, 540% 540%, 550% 550%, 560% 560%, 570% 570%, 580% 580%, 590% 590%, 600% 600%,
+                             480% 480%, 490% 490%, 500% 500%, 510% 510%, 520% 520%, 530% 530%, 540% 540%, 550% 550%, 560% 560%, 570% 570%, 480% 480%, 490% 490%, 500% 500%, 510% 510%, 520% 520%, 530% 530%, 540% 540%, 550% 550%, 560% 560%, 570% 570%;
+            background-position: 
+                0% 0%, 5% 5%, 10% 4%, 15% 8%, 20% 2%, 25% 6%, 30% 1%, 35% 7%, 40% 3%, 45% 8%, 50% 4%,
+                2% 40%, 8% 45%, 16% 38%, 23% 50%, 32% 42%, 42% 48%, 52% 38%, 62% 55%, 72% 42%, 82% 50%, 3% 65%, 12% 75%, 22% 68%, 32% 80%, 42% 72%, 52% 78%, 62% 70%, 72% 82%, 82% 68%, 92% 75%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.85;
+            animation: nebulaPulse 15s ease-in-out infinite reverse;
+        }
+
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(75, 0, 130, 0.8) 0%, rgba(138, 43, 226, 0.7) 50%, rgba(75, 0, 130, 0.8) 100%);
+            color: #e8e8ff;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(138, 43, 226, 0.5), inset 0 0 30px rgba(255, 20, 147, 0.1);
+            border-bottom: 5px solid #00bfff;
+            animation: slideInDown 0.8s ease-out;
+            backdrop-filter: blur(10px);
+            border-radius: 0 0 20px 20px;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.8), 0 0 40px rgba(138, 43, 226, 0.6);
+            letter-spacing: 3px;
+            animation: fadeIn 1s ease-out;
+            font-weight: 800;
+            color: #00d4ff;
+        }
+
+        header img {
+            border: 6px solid #00bfff;
+            border-radius: 50%;
+            margin: 20px 0;
+            box-shadow: 0 0 30px rgba(0, 191, 255, 0.8), 0 0 60px rgba(138, 43, 226, 0.6), inset 0 0 20px rgba(0, 191, 255, 0.3);
+            transition: all 0.4s ease;
+            animation: float 3s ease-in-out infinite;
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        header img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 50px rgba(0, 191, 255, 1), 0 0 80px rgba(138, 43, 226, 0.8), inset 0 0 20px rgba(0, 191, 255, 0.4);
+        }
+
+        header h2 {
+            font-size: 1.9em;
+            margin-top: 20px;
+            color: #00d4ff;
+            font-weight: 600;
+            text-shadow: 0 0 15px rgba(0, 191, 255, 0.6), 0 0 30px rgba(138, 43, 226, 0.4);
+        }
+
+        nav {
+            background: linear-gradient(90deg, rgba(25, 25, 112, 0.9) 0%, rgba(75, 0, 130, 0.85) 50%, rgba(25, 25, 112, 0.9) 100%);
+            padding: 18px 0;
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.4), inset 0 0 20px rgba(0, 191, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideInDown 0.8s ease-out;
+            border-bottom: 3px solid #00bfff;
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            color: #00d4ff;
+            text-decoration: none;
+            padding: 12px 22px;
+            display: inline-block;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border-radius: 25px;
+            margin: 5px 6px;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0, 191, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        nav a:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        nav a:hover {
+            background-color: rgba(0, 191, 255, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.6), 0 6px 15px rgba(138, 43, 226, 0.3);
+            color: #ffffff;
+        }
+
+        section {
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.85) 0%, rgba(25, 25, 60, 0.9) 100%);
+            margin: 25px auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 191, 255, 0.2), inset 0 0 20px rgba(138, 43, 226, 0.1);
+            max-width: 900px;
+            border-left: 6px solid #00bfff;
+            animation: fadeIn 0.8s ease-out;
+            transition: all 0.3s ease;
+            border-top: 3px solid rgba(0, 191, 255, 0.5);
+            backdrop-filter: blur(10px);
+            color: #e8e8ff;
+        }
+
+        section:hover {
+            box-shadow: 0 12px 40px rgba(0, 191, 255, 0.35), inset 0 0 30px rgba(138, 43, 226, 0.15);
+            transform: translateY(-5px);
+            border-left-color: #00d4ff;
+        }
+
+        section h3, section h4 {
+            color: #00d4ff;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+            font-weight: 700;
+            position: relative;
+            padding-left: 15px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+        }
+
+        section h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 30px;
+            background: linear-gradient(180deg, #00bfff, #00d4ff);
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.8);
+        }
+
+        section h4 {
+            font-size: 1.3em;
+            color: #00d4ff;
+            margin-left: -15px;
+        }
+
+        section a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 8px 10px 10px 0;
+            display: inline-block;
+            padding: 10px 18px;
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.1) 0%, rgba(138, 43, 226, 0.1) 100%);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid #00bfff;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.6);
+        }
+
+        section a::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 191, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        section a:hover::after {
+            left: 100%;
+        }
+
+        section a:hover {
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.2), rgba(138, 43, 226, 0.2));
+            color: #00ffff;
+            transform: translateX(5px) translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
+            border-color: #00ffff;
+        }
+
+        h1, h2 {
+            color: #00d4ff;
+            margin: 40px auto 25px;
+            text-align: center;
+            font-size: 2.5em;
+            text-shadow: 0 0 15px rgba(0, 191, 255, 0.8), 0 0 30px rgba(138, 43, 226, 0.5);
+            font-weight: 800;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h2 {
+            border-bottom: 4px solid #00bfff;
+            padding-bottom: 15px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00bfff, transparent);
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+        }
+
+        h3 {
+            color: #00d4ff;
+            margin-top: 30px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+        }
+
+        pre {
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.9) 0%, rgba(25, 25, 60, 0.95) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 6px solid #00bfff;
+            max-width: 900px;
+            margin: 25px auto;
+            font-size: 1.1em;
+            color: #e8e8ff;
+            line-height: 1.8;
+            font-family: 'Segoe UI', sans-serif;
+            box-shadow: 0 4px 15px rgba(0, 191, 255, 0.2), inset 0 0 15px rgba(138, 43, 226, 0.1);
+            animation: fadeIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        strong {
+            color: #00d4ff;
+            font-weight: 800;
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.6);
+        }
+
+        ul {
+            margin: 20px 0 20px 30px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        li {
+            margin-bottom: 15px;
+            color: #e8e8ff;
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.05) 0%, rgba(138, 43, 226, 0.05) 100%);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #00bfff;
+            box-shadow: 0 3px 8px rgba(0, 191, 255, 0.15), inset 0 0 10px rgba(0, 191, 255, 0.05);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        li:hover {
+            box-shadow: 0 6px 16px rgba(0, 191, 255, 0.3), inset 0 0 15px rgba(0, 191, 255, 0.1);
+            transform: translateX(8px);
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.1) 0%, rgba(138, 43, 226, 0.1) 100%);
+            border-left-color: #00d4ff;
+        }
+
+        p {
+            margin: 18px 0;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #e8e8ff;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 191, 255, 0.3), 0 0 30px rgba(138, 43, 226, 0.2);
+            margin: 25px auto;
+            display: block;
+            transition: all 0.4s ease;
+            animation: fadeIn 0.8s ease-out;
+            border: 2px solid rgba(0, 191, 255, 0.5);
+        }
+
+        img:hover {
+            transform: scale(1.04) translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 191, 255, 0.5), 0 0 50px rgba(138, 43, 226, 0.3);
+            border-color: #00d4ff;
+        }
+
+        hr {
+            border: none;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00bfff, transparent);
+            margin: 35px auto;
+            max-width: 900px;
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+        }
+
+        table {
+            width: 95%;
+            max-width: 900px;
+            margin: 25px auto;
+            border-collapse: collapse;
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.9) 0%, rgba(25, 25, 60, 0.95) 100%);
+            box-shadow: 0 8px 25px rgba(0, 191, 255, 0.2), inset 0 0 15px rgba(138, 43, 226, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.3) 0%, rgba(138, 43, 226, 0.3) 100%);
+            color: #00d4ff;
+            padding: 18px 15px;
+            font-weight: 800;
+            text-align: left;
+            border-bottom: 4px solid #00bfff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        td {
+            padding: 15px 15px;
+            border-bottom: 2px solid rgba(0, 191, 255, 0.3);
+            color: #e8e8ff;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(0, 191, 255, 0.05);
+        }
+
+        tr:hover {
+            background: rgba(0, 191, 255, 0.15);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px rgba(0, 191, 255, 0.2);
+        }
+
+        form {
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.9) 0%, rgba(25, 25, 60, 0.95) 100%);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            margin: 25px auto;
+            box-shadow: 0 8px 25px rgba(0, 191, 255, 0.2), inset 0 0 15px rgba(138, 43, 226, 0.1);
+            animation: fadeIn 0.8s ease-out;
+            border: 2px solid rgba(0, 191, 255, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.95em;
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.6);
+        }
+
+        input[type="text"],
+        input[type="int"],
+        input[type="email"] {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 2px solid rgba(0, 191, 255, 0.4);
+            border-radius: 8px;
+            font-size: 1em;
+            background: rgba(25, 25, 60, 0.5);
+            color: #e8e8ff;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        input[type="text"]::placeholder,
+        input[type="int"]::placeholder,
+        input[type="email"]::placeholder {
+            color: rgba(232, 232, 255, 0.5);
+        }
+
+        input[type="text"]:focus,
+        input[type="int"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 12px rgba(0, 191, 255, 0.6), inset 0 0 5px rgba(0, 191, 255, 0.1);
+            background: rgba(25, 25, 60, 0.7);
+            transform: scale(1.02);
+        }
+
+        button {
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.3) 0%, rgba(138, 43, 226, 0.3) 100%);
+            color: #00d4ff;
+            padding: 14px 40px;
+            border: 2px solid #00bfff;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 191, 255, 0.3), 0 0 20px rgba(0, 191, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0, 191, 255, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 191, 255, 0.5), 0 0 30px rgba(138, 43, 226, 0.4);
+            border-color: #00d4ff;
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.4) 0%, rgba(138, 43, 226, 0.4) 100%);
+            color: #ffffff;
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        footer {
+            background: linear-gradient(135deg, rgba(10, 10, 30, 0.95) 0%, rgba(25, 25, 50, 0.95) 100%);
+            color: #00d4ff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-weight: 700;
+            border-top: 6px solid #00bfff;
+            box-shadow: 0 -4px 20px rgba(0, 191, 255, 0.3), inset 0 0 20px rgba(138, 43, 226, 0.1);
+            font-size: 1.05em;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        code {
+            background: rgba(0, 191, 255, 0.1);
+            color: #00d4ff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+            border: 1px solid rgba(0, 191, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            nav a {
+                display: block;
+                margin: 8px 0;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            td, th {
+                padding: 10px;
+            }
+
+            section {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1><b>✨ NISHA PRIYA ✨</b></h1>
+        <img src="NISHA PHOTO.jpg" width="123" height="123">
+        <h2>👋 ABOUT ME</h2>
+        <h3>🌐 My website</h3>
+        <nav>
+            <a href="#">🏠 Home</a>
+            <a href="#ABOUT ME">👋 ABOUT ME</a>
+            <a href="#Projects">🚀 Projects</a>
+            <a href="#achievements">🏆 Achievements</a>
+            <a href="#hobbies">🎯 Hobbies</a>
+            <a href="#internships">💼 Internships</a>
+            <a href="#roles">👥 Roles</a>
+            <a href="#software">🛠️ Software</a>
+            <a href="#Other details">📋 Details</a>
+            <a href="#CONTACT">💬 CONTACT ME</a>
+        </nav>
+        <section id="basic links">
+            <h4>🔗 BASIC LINKS</h4>
+            <a href="https://www.google.com/" target="_blank">🔍 GOOGLE</a>
+            <a href="https://www.youtube.com/" target="_blank">📺 YOUTUBE</a>
+        </section>
+        <section id="contacts">
+            <h4>📞 CONTACTS</h4>
+            <a href="https://www.linkedin.com/login" target="_blank">💼 LinkedIn</a>
+            <a href="https://www.facebook.com/" target="_blank">👥 facebook</a>
+            <a href="https://www.instagram.com/" target="_blank">📸 instagram</a>
+        </section>
+
+    </header>
+    <pre> A passionate and creative individual who loves learning and building new things which can help me grow.I enjoy exploring new things and technologies. 
+ I have strong interest in <strong>web development</strong> and <strong>space science</strong>. My goal is to combine my passion and skill to creative something meaningfull that makes a difference.</pre>
+    </pre>
+    <hr>
+    <h2>🎓 Education</h2>
+    <ul>
+        <li>📍 I have completed my 10th from DAV PUBLIC SCHOOL JEHANABAD. I scored about 91.2 % in 10th.</li>
+        <li>📍 I have completed my 12th from DAV PUBLIC SCHOOL JEHANABAD. I scored about 91.2 % in 12th.</li>
+        <li>🎯 Now, I am pursing BTech in CSE at NIT JALANDHAR.</li>
+    </ul>
+    <h1>🚀 Projects</h1>
+    <h3>🎮 TIC TAC TOE - PYTHON(2 PLAYER CLI GAME)</h3>
+    <P>A fully functional Tic Tac Toe game played through the command line. Two players take turns placing X and O on a
+        3×3 grid. The game detects invalid moves, checks all winning patterns, and announces the winner.</P>
+    <h4>⭐ Features</h4>
+    <ul>
+        <li>⚡ Real-time board display</li>
+        <li>✅ 8-pattern win detection</li>
+        <li>🛡️ Input validation (prevents overwriting moves)</li>
+        <li>📦 Clean function-based structure</li>
+        <li>🔄 Replay-ready logic</li>
+
+    </ul>
+    <h3>👨‍🎓 STUDENT GRADE ANALYSER - PYTHON</h3>
+    <p>A Python program that takes marks of multiple students, calculates total, average, highest scorer, lowest scorer,
+        and prints a performance summary.</p>
+    <h4>⭐ Features</h4>
+    <ul>
+        <li>📝 Accepts marks for any number of students</li>
+        <li>🧮 Calculates: Total, Percentage, Grade</li>
+        <li>🏆 Finds Topper & Lowest performer</li>
+        <li>💾 Stores all student data in a dictionary</li>
+        <li>📊 Presents clean, readable results</li>
+
+    </ul>
+    <h3>💰 EXPENSE TRACKER-PYTHON</h3>
+    <P>A simple console-based app to track daily expenses. Users can add expenses, categorize them, view total spending,
+        and see category-wise breakdown.</P>
+    <h4>⭐ Features</h4>
+    <ul>
+        <li>💸 Add daily expenses with amount + category</li>
+        <li>📈 View total amount spent</li>
+        <li>🏷️ Category-wise analysis (Food, Travel, Shopping etc.)</li>
+        <li>📋 Stores expense history in a list of dictionaries</li>
+        <li>🎯 Clear, menu-driven interface</li>
+    </ul>
+
+    <section>
+        <h2>🌟 My fav images</h2>
+        <img src="Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg" alt="a scenic view of space" width="350"
+            height="400">
+        <p>The <strong>Orion Nebula</strong> (also known as Messier 42, M42, or NGC 1976) is a <strong><em>diffuse
+                    nebula</em></strong> in the <strong>Milky Way</strong> situated south of <strong>Orion's
+                Belt</strong> in the constellation of <strong>Orion</strong> is known as the middle <code>"star"</code>
+            in the <code>"sword"</code> of Orion. It is one of the brightest nebulae and is visible to the naked eye in
+            the night sky with an apparent magnitude of 4.0.</p>
+        <img src="Crab_Nebula.jpg" alt="crab nebula" width="350" height="400">
+        <p>The <strong>Crab Nebula</strong> (catalogue designations M1, NGC 1952, Taurus A) is a
+            <code> supernova remnant and pulsar wind nebula </code> in the constellation of <strong>Taurus</strong>
+        </p>
+        <img src="OrionCC.jpg" alt="Orion" width="300" height="450">
+        <p><strong>Orion</strong> is a prominent set of stars visible during winter in the <strong> northern celestial
+                hemisphere</strong>. It is one of the <strong>88 modern constellations</strong>; it was among the 48
+            constellations listed by the 2nd-century AD/CE astronomer Ptolemy. It is named after a hunter in Greek
+            mythology.</p>
+    </section>
+    <section id="Other details">
+        <h3>📋 Other details</h3>
+        <table border="1">
+            <tr>
+                <th>📅 DOB</th>
+                <th>🩸 Blood group </th>
+                <th>👨 Father's Name </th>
+                <th>👩 Mother's Name </th>
+                <th>💼 Father's Occupation </th>
+                <th>📮 Address for communication </th>
+                <th>☎️ Emergency contact number</th>
+            </tr>
+            <tr>
+                <td>12/02/2006</td>
+                <td>AB+</td>
+                <td>Vijay Shankar Singh</td>
+                <td>Kumari Pratima Suman</td>
+                <td>Loco Pilot</td>
+                <td>NIT JALANDHAR</td>
+                <td>7488976890</td>
+            </tr>
+            <tr>
+                <td>14/08/2006</td>
+                <td>B+</td>
+                <td>Mohit Kumari</td>
+                <td>Reena Devi</td>
+                <td>Teacher</td>
+                <td>NIT JAIPUR</td>
+                <td>7845389856</td>
+            </tr>
+        </table>
+    </section>
+    <section id="achievements">
+        <h3>🏆 Achievements</h3>
+        <p>I got 91.2 percent in 10th and 12th borad and secured 98 percentile in JEE main 2025</p>
+    </section>
+    <section id="hobbies">
+        <h3>🎯 Hobbies & Interests</h3>
+        <ul>
+            <li>🔭 Space exploration and astronomy - passionate about understanding the cosmos</li>
+            <li>💻 Web development and creating interactive user experiences</li>
+            <li>📚 Reading technical blogs and staying updated with latest technologies</li>
+            <li>🎮 Gaming and problem-solving through interactive challenges</li>
+            
+        </ul>
+    </section>
+    <section id="internships">
+        <h3>💼 Internships</h3>
+        <p>Not yet</p>
+    </section>
+    <section id="roles">
+        <h3>👥 Roles & Responsibilities</h3>
+        <ul>
+            <li>📝 <strong>Project Lead</strong> - Coordinated team projects and ensured timely delivery</li>
+            <li>🏰 <strong>House Captain</strong> - Led my house in school with responsibility for organizing events, maintaining discipline, and fostering community spirit among house members</li>
+            <li>🎖️ Represented the house in inter-house competitions and academic initiatives</li>
+            <li>🤝 Mentored and supported junior students in their academic and personal growth</li>
+            <li>📊 Organized house meetings and coordinated with school administration on behalf of house members</li>
+        </ul>
+    </section>
+    <section id="software">
+        <h3>🛠️ Software & Tools</h3>
+        <p>Programing language - PYTHON , HTML</p>
+    </section>
+    <section id="CONTACT">
+        <h3>📧 CONTACT ME</h3>
+        <form>
+            <label for="name">Name: </label>
+            <input type="text" id="name" name="name"><br>
+            <label for="class">Class: </label>
+            <input type="int" id="class" name="class"><br>
+        </form>
+    </section>
+</body>
+<footer>© 2024 All copyrights reserved | Made with ❤️ by Nisha Priya</footer>
+
+</html>
